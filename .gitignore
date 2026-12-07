@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.tmp
+.env
+.venv/
+venv/
+.uploads/
+data.json
+.vscode/
+.idea/
+.DS_Store

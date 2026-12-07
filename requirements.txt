@@ -1,0 +1,4 @@
+Flask>=3.0
+gunicorn>=21.2
+Pillow>=10
+rapidocr_onnxruntime==1.2.3

@@ -233,6 +233,46 @@
   .sc-modal h3{margin:0 0 4px;font-size:17px}
   .sc-modal .sub{font-size:12px;color:var(--muted);margin-bottom:12px}
   .sc-modal .actions{justify-content:flex-end;margin-top:16px}
+
+  /* ===== 互动桌宠：噜噜 ===== */
+  #luluPet{position:fixed;right:24px;bottom:92px;width:142px;z-index:850;user-select:none}
+  #luluPet.hidden{display:none}
+  #luluCharacter{position:relative;width:142px;cursor:grab;touch-action:none;outline:none;
+    filter:drop-shadow(0 8px 12px rgba(79,70,229,.2));animation:luluFloat 3.2s ease-in-out infinite}
+  #luluCharacter:active{cursor:grabbing}
+  #luluCharacter:focus-visible{outline:3px solid rgba(79,70,229,.35);outline-offset:4px;border-radius:50%}
+  #luluCharacter svg{display:block;width:100%;height:auto}
+  .lulu-eye{transform-box:fill-box;transform-origin:center;animation:luluBlink 4.6s infinite}
+  .lulu-arm-right{transform-box:fill-box;transform-origin:top left}
+  #luluCharacter:hover .lulu-arm-right,#luluPet.excited .lulu-arm-right{animation:luluWave .45s ease-in-out 3}
+  #luluPet.excited #luluCharacter{animation:luluJump .55s ease}
+  .lulu-spark{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:.2s}
+  #luluPet.excited .lulu-spark{opacity:1;transform:scale(1)}
+  .lulu-name{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);padding:2px 12px;
+    border-radius:12px;background:#fff;border:1px solid #ddd6fe;color:var(--primary);font-size:11px;font-weight:700}
+  #luluBubble{position:absolute;right:0;bottom:150px;width:230px;padding:14px;border-radius:16px;
+    background:rgba(255,255,255,.98);border:1px solid #ddd6fe;box-shadow:0 10px 30px rgba(31,41,55,.18);
+    opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transform-origin:bottom right;
+    transition:.2s;pointer-events:none}
+  #luluBubble.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  #luluBubble:after{content:"";position:absolute;right:46px;bottom:-8px;width:16px;height:16px;
+    background:#fff;border-right:1px solid #ddd6fe;border-bottom:1px solid #ddd6fe;transform:rotate(45deg)}
+  #luluBubble strong{font-size:14px;color:var(--primary)}
+  #luluMessage{margin:6px 0 10px;font-size:12px;line-height:1.6;color:var(--text)}
+  #luluDismiss{position:absolute;top:5px;right:6px;padding:2px 7px;background:transparent;color:var(--muted);font-size:16px}
+  .lulu-actions{display:flex;gap:5px}
+  .lulu-actions button{flex:1;padding:5px 4px;border-radius:8px;background:#eef2ff;color:var(--primary);font-size:11px}
+  .lulu-actions button:hover{background:#e0e7ff}
+  #luluShow{display:none;position:fixed;right:18px;bottom:96px;z-index:850;padding:9px 15px;border-radius:20px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:var(--shadow);font-size:12px}
+  #luluShow.show{display:block}
+  @keyframes luluFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+  @keyframes luluBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
+  @keyframes luluWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-32deg)}}
+  @keyframes luluJump{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-16px) scale(1.04)}70%{transform:translateY(2px) scale(.98)}}
+  @media(max-width:700px){ #luluPet{right:8px;bottom:86px;width:112px}#luluCharacter{width:112px}
+    #luluBubble{width:210px;bottom:124px}.lulu-name{bottom:0;font-size:10px}}
+  @media(prefers-reduced-motion:reduce){ #luluCharacter,.lulu-eye{animation:none}}
 </style>
 </head>
 <body>
@@ -398,6 +438,42 @@
     </div>
   </div>
 </div>
+
+<aside id="luluPet" aria-label="互动桌宠噜噜">
+  <div id="luluBubble" class="show" role="status" aria-live="polite">
+    <button id="luluDismiss" type="button" aria-label="关闭噜噜对话">×</button>
+    <strong>噜噜</strong>
+    <p id="luluMessage">你好呀，我是噜噜。点我聊聊，也可以把我拖到喜欢的位置。</p>
+    <div class="lulu-actions">
+      <button id="luluChat" type="button">聊聊天</button>
+      <button id="luluCheer" type="button">加加油</button>
+      <button id="luluHide" type="button">躲起来</button>
+    </div>
+  </div>
+  <div id="luluCharacter" role="button" tabindex="0" aria-label="点击和噜噜互动，也可以拖动噜噜">
+    <svg viewBox="0 0 160 170" role="img" aria-label="紫色小猫桌宠噜噜">
+      <ellipse cx="80" cy="155" rx="43" ry="8" fill="rgba(79,70,229,.12)"/>
+      <path class="lulu-spark" d="M132 13l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f59e0b"/>
+      <path d="M43 57L38 22l30 18z" fill="#a5b4fc" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M92 40l30-18-5 35z" fill="#a5b4fc" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M46 43l-3-12 12 8z" fill="#f9a8d4"/>
+      <path d="M105 39l12-8-3 12z" fill="#f9a8d4"/>
+      <ellipse cx="80" cy="94" rx="55" ry="61" fill="#c7d2fe" stroke="#4f46e5" stroke-width="3"/>
+      <ellipse cx="80" cy="119" rx="30" ry="27" fill="#eef2ff"/>
+      <path d="M34 104q-17 8-10 25" fill="none" stroke="#4f46e5" stroke-width="7" stroke-linecap="round"/>
+      <path class="lulu-arm-right" d="M126 103q17-9 18-25" fill="none" stroke="#4f46e5" stroke-width="7" stroke-linecap="round"/>
+      <g class="lulu-eye"><circle cx="59" cy="83" r="6" fill="#312e81"/><circle cx="61" cy="81" r="2" fill="#fff"/></g>
+      <g class="lulu-eye"><circle cx="101" cy="83" r="6" fill="#312e81"/><circle cx="103" cy="81" r="2" fill="#fff"/></g>
+      <ellipse cx="47" cy="99" rx="9" ry="5" fill="#f9a8d4" opacity=".75"/>
+      <ellipse cx="113" cy="99" rx="9" ry="5" fill="#f9a8d4" opacity=".75"/>
+      <path d="M76 96q4 4 8 0M80 99q0 8-8 8M80 99q0 8 8 8" fill="none" stroke="#312e81" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="54" cy="147" rx="18" ry="9" fill="#a5b4fc" stroke="#4f46e5" stroke-width="2"/>
+      <ellipse cx="106" cy="147" rx="18" ry="9" fill="#a5b4fc" stroke="#4f46e5" stroke-width="2"/>
+    </svg>
+    <span class="lulu-name">噜噜</span>
+  </div>
+</aside>
+<button id="luluShow" type="button" aria-label="显示桌宠噜噜">噜噜</button>
 
 <div id="toasts"></div>
 
@@ -997,8 +1073,82 @@ async function delScRec(id){
   renderSC(); toast('已删除','ok');
 }
 
+/* ===== 互动桌宠：噜噜 ===== */
+function initLulu(){
+  const pet = $('#luluPet'), character = $('#luluCharacter'), bubble = $('#luluBubble');
+  if(!pet || !character || !bubble) return;
+  const message = $('#luluMessage'), showButton = $('#luluShow');
+  const scheduleLines = [
+    '把安排写下来，再点提取时间地点，确认后就能加入日程。',
+    '点一点月历日期，就能只看那一天的安排。',
+    '今天不用做太多，完成一件也值得开心。'
+  ];
+  const secondClassLines = [
+    '活动做完就记下来，之后整理材料会轻松很多。',
+    '点评分项下方的录入按钮，分数和进度会自动更新。',
+    '别忘了给活动记录写上证明材料说明。'
+  ];
+  const cheers = ['慢慢来，你已经在前进啦。', '今天也完成一点，就很了不起。', '先从手边的小事开始，我陪你一起。'];
+  let dragState = null, suppressClick = false;
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  function speak(text){
+    message.textContent = text;
+    bubble.classList.add('show');
+    pet.classList.remove('excited');
+    void pet.offsetWidth;
+    pet.classList.add('excited');
+  }
+  function chat(){
+    const secondClassActive = $('#page-secondclass').classList.contains('active');
+    speak(pick(secondClassActive ? secondClassLines : scheduleLines));
+  }
+  character.addEventListener('click', ()=>{
+    if(suppressClick){ suppressClick = false; return; }
+    chat();
+  });
+  character.addEventListener('keydown', event=>{
+    if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); chat(); }
+  });
+  $('#luluChat').addEventListener('click', chat);
+  $('#luluCheer').addEventListener('click', ()=>speak(pick(cheers)));
+  $('#luluDismiss').addEventListener('click', ()=>bubble.classList.remove('show'));
+  $('#luluHide').addEventListener('click', ()=>{
+    bubble.classList.remove('show'); pet.classList.add('hidden'); showButton.classList.add('show');
+  });
+  showButton.addEventListener('click', ()=>{
+    pet.classList.remove('hidden'); showButton.classList.remove('show'); speak('我又回来啦，继续陪你整理。');
+  });
+  character.addEventListener('pointerdown', event=>{
+    if(event.button !== 0) return;
+    const rect = pet.getBoundingClientRect();
+    dragState = { id:event.pointerId, dx:event.clientX-rect.left, dy:event.clientY-rect.top,
+      startX:event.clientX, startY:event.clientY, moved:false };
+    character.setPointerCapture(event.pointerId);
+  });
+  character.addEventListener('pointermove', event=>{
+    if(!dragState || dragState.id !== event.pointerId) return;
+    if(!dragState.moved && Math.hypot(event.clientX-dragState.startX, event.clientY-dragState.startY) < 5) return;
+    dragState.moved = true; suppressClick = true; bubble.classList.remove('show');
+    const maxLeft = Math.max(0, window.innerWidth-pet.offsetWidth);
+    const maxTop = Math.max(0, window.innerHeight-pet.offsetHeight-78);
+    const left = Math.min(maxLeft, Math.max(0, event.clientX-dragState.dx));
+    const top = Math.min(maxTop, Math.max(0, event.clientY-dragState.dy));
+    pet.style.left = left+'px'; pet.style.top = top+'px'; pet.style.right = 'auto'; pet.style.bottom = 'auto';
+  });
+  function stopDrag(event){
+    if(!dragState || dragState.id !== event.pointerId) return;
+    try{ character.releasePointerCapture(event.pointerId); }catch(e){}
+    dragState = null;
+    setTimeout(()=>{ suppressClick = false; }, 0);
+  }
+  character.addEventListener('pointerup', stopDrag);
+  character.addEventListener('pointercancel', stopDrag);
+  setTimeout(()=>bubble.classList.remove('show'), 7000);
+}
+
 /* 初始化 */
 (async function init(){
+  initLulu();
   await Promise.all([loadEvents(), loadResources(), loadTimetable()]);
   loadSC();   // 预拉取第二课堂数据，切到该页时渲染
   requestNotify();
